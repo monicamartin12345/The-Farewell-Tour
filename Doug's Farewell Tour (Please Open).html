@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Farewell Tour — Doug's Final Encore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stage:#120c24;
+    --stage2:#1c1338;
+    --gold:#ffc24b;
+    --amber:#ff9d2e;
+    --salsa:#ef4a4a;
+    --lime:#bce14a;
+    --teal:#3fd0c9;
+    --violet:#c9b6ff;
+    --cream:#f6efe2;
+    --muted:#bcb2d6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:#0a0716;}
+  body{
+    font-family:'Fraunces',Georgia,serif;
+    color:var(--cream);
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  #spotlight{
+    position:fixed; inset:0; pointer-events:none; z-index:60;
+    background:radial-gradient(220px circle at var(--mx,50%) var(--my,15%),
+      rgba(255,194,75,.16), transparent 70%);
+    transition:background .08s linear;
+  }
+
+  #curtain{
+    position:fixed; inset:0; z-index:100;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:repeating-linear-gradient(90deg,#7a1020 0 38px,#5e0c19 38px 76px);
+    text-align:center; transition:transform 1s cubic-bezier(.7,0,.3,1), opacity .6s;
+  }
+  #curtain.open{ transform:translateY(-105%); opacity:0; }
+  #curtain h1{font-family:'Anton';font-weight:400;font-size:clamp(2.4rem,9vw,5rem);
+    letter-spacing:.04em;color:#ffe7b0;text-transform:uppercase;line-height:.95;
+    text-shadow:0 4px 0 rgba(0,0,0,.25);}
+  #curtain p{margin-top:.6rem;color:#ffd27a;font-size:1.05rem;letter-spacing:.18em;text-transform:uppercase;}
+  .startbtn{
+    margin-top:2rem;font-family:'Anton';letter-spacing:.12em;text-transform:uppercase;
+    font-size:1.1rem;color:#3a0810;background:var(--gold);border:none;cursor:pointer;
+    padding:.95rem 2.4rem;border-radius:999px;box-shadow:0 8px 0 #c9892b;transition:transform .12s, box-shadow .12s;
+  }
+  .startbtn:active{transform:translateY(6px);box-shadow:0 2px 0 #c9892b;}
+
+  .stage{
+    position:relative;
+    background:
+      radial-gradient(900px 500px at 50% -8%, rgba(255,157,46,.28), transparent 60%),
+      radial-gradient(700px 420px at 12% 18%, rgba(63,208,201,.12), transparent 60%),
+      radial-gradient(700px 420px at 88% 22%, rgba(239,74,74,.14), transparent 60%),
+      linear-gradient(180deg,var(--stage2),var(--stage) 55%,#0a0716);
+    padding:clamp(1.2rem,4vw,2.4rem);
+  }
+  .wrap{max-width:680px;margin:0 auto;}
+
+  .beam{position:absolute;top:0;width:46%;height:480px;pointer-events:none;mix-blend-mode:screen;opacity:.55;}
+  .beam.l{left:-6%;background:linear-gradient(200deg,rgba(255,194,75,.5),transparent 60%);transform:skewX(-12deg);}
+  .beam.r{right:-6%;background:linear-gradient(160deg,rgba(63,208,201,.45),transparent 60%);transform:skewX(12deg);}
+
+  .marquee{display:flex;justify-content:center;gap:14px;margin-bottom:1rem;position:relative;z-index:2;}
+  .bulb{width:13px;height:13px;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 12px 3px rgba(255,194,75,.8);animation:blink 1.1s infinite;}
+  .bulb:nth-child(2n){animation-delay:.25s;background:#fff0c9;}
+  .bulb:nth-child(3n){animation-delay:.5s;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+  .poster{position:relative;z-index:2;text-align:center;padding-top:.4rem;}
+  .kicker{font-family:'Anton';letter-spacing:.34em;text-transform:uppercase;
+    color:var(--teal);font-size:clamp(.8rem,2.4vw,1rem);}
+  .headliner{font-family:'Anton';font-weight:400;text-transform:uppercase;line-height:.86;
+    font-size:clamp(3rem,15vw,7.2rem);letter-spacing:.01em;margin:.2rem 0 .1rem;
+    background:linear-gradient(180deg,#fff4d6,var(--gold) 55%,var(--amber));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 28px rgba(255,157,46,.25);}
+  .name{font-family:'Anton';font-weight:400;text-transform:uppercase;color:var(--cream);
+    font-size:clamp(1.4rem,6vw,2.6rem);letter-spacing:.06em;}
+  .subline{color:var(--muted);font-style:italic;font-size:1.05rem;margin-top:.5rem;}
+  .onenight{display:inline-block;margin-top:1rem;border:1.5px dashed rgba(255,194,75,.6);
+    border-radius:999px;padding:.4rem 1.2rem;color:var(--gold);font-family:'Anton';
+    letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;}
+
+  .stamp{position:absolute;top:8px;right:2%;transform:rotate(13deg);z-index:5;
+    border:4px solid var(--salsa);color:var(--salsa);font-family:'Anton';text-transform:uppercase;
+    letter-spacing:.12em;padding:.3rem .7rem;border-radius:8px;font-size:.95rem;opacity:.92;
+    box-shadow:0 0 0 2px rgba(239,74,74,.25) inset;}
+
+  .eq{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:54px;margin:1.6rem 0 .4rem;position:relative;z-index:2;}
+  .eq i{width:7px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--lime),var(--teal));
+    animation:bounce 1s ease-in-out infinite;}
+  @keyframes bounce{0%,100%{height:14px}50%{height:52px}}
+
+  .ticket{position:relative;background:#fbf4e6;color:#241a10;border-radius:16px;
+    margin:1.4rem auto;padding:1.6rem 1.5rem;max-width:640px;
+    box-shadow:0 18px 40px rgba(0,0,0,.45);}
+  .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:26px;height:26px;
+    background:#0a0716;border-radius:50%;transform:translateY(-50%);}
+  .ticket::before{left:-13px;} .ticket::after{right:-13px;}
+  .ticket h2{font-family:'Anton';text-transform:uppercase;letter-spacing:.06em;color:#9a3412;
+    font-size:1.5rem;margin-bottom:.6rem;}
+  .ticket p{font-size:1.08rem;line-height:1.75;}
+  .ticket .stub{font-family:'Anton';letter-spacing:.2em;text-transform:uppercase;font-size:.7rem;
+    color:#b08642;border-top:2px dashed #d9c9a3;margin-top:1rem;padding-top:.7rem;}
+
+  .acoustic{background:linear-gradient(180deg,rgba(63,208,201,.08),rgba(127,119,221,.06));
+    border:1px solid rgba(255,194,75,.22);border-radius:16px;padding:1.8rem 1.6rem;margin:1.6rem auto;max-width:640px;}
+  .acoustic .tag{font-family:'Anton';letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-size:.72rem;}
+  .acoustic h2{font-family:'Anton';text-transform:uppercase;color:var(--gold);font-size:1.6rem;margin:.3rem 0 .8rem;letter-spacing:.04em;}
+  .acoustic p{font-size:1.1rem;line-height:1.85;color:#efe7d8;margin-bottom:.9rem;}
+  .acoustic p:last-child{margin-bottom:0;font-style:italic;color:var(--muted);}
+
+  .section-title{text-align:center;font-family:'Anton';text-transform:uppercase;color:var(--cream);
+    letter-spacing:.06em;font-size:clamp(1.6rem,6vw,2.4rem);margin:2.4rem 0 .4rem;}
+  .section-sub{text-align:center;color:var(--muted);font-style:italic;margin-bottom:1.2rem;}
+  .setlist{max-width:640px;margin:0 auto;}
+  .cats{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1.1rem;}
+  .cat{font-family:'Anton';text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;
+    color:#0a0716;display:inline-block;padding:.28rem .8rem;border-radius:999px;}
+  .cat.hr{background:var(--teal);} .cat.ret{background:var(--gold);}
+  .cat.sein{background:var(--violet);} .cat.taco{background:var(--lime);} .cat.music{background:var(--salsa);color:#fff;}
+  .track{display:flex;align-items:center;gap:.9rem;background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem;
+    cursor:pointer;transition:background .15s,border-color .15s,transform .1s;}
+  .track:hover{background:rgba(255,194,75,.1);border-color:rgba(255,194,75,.4);}
+  .track:active{transform:scale(.995);}
+  .track .no{font-family:'Anton';color:var(--gold);width:1.7rem;text-align:center;font-size:1rem;}
+  .track .play{color:var(--lime);font-size:1.1rem;}
+  .track .txt{flex:1;}
+  .track .setup{font-size:1.04rem;color:#efe7d8;}
+  .track .punch{display:none;margin-top:.5rem;font-style:italic;color:var(--gold);font-size:1.04rem;line-height:1.6;}
+  .track.open .punch{display:block;animation:fade .3s ease;}
+  .track.open{background:rgba(255,194,75,.13);border-color:rgba(255,194,75,.45);}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+  .bonus{max-width:640px;margin:1.4rem auto 0;text-align:center;border:1.5px dashed rgba(188,225,74,.5);
+    border-radius:14px;padding:1.1rem 1.3rem;color:var(--lime);font-style:italic;font-size:1.05rem;}
+  .bonus b{font-family:'Anton';font-style:normal;letter-spacing:.1em;color:var(--cream);}
+
+  .truck{max-width:640px;margin:2.4rem auto 0;text-align:center;}
+  .truck .hint{color:var(--muted);font-style:italic;margin-bottom:1rem;}
+  .tacos{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;}
+  .taco{font-size:2.6rem;cursor:pointer;transition:transform .15s;user-select:none;line-height:1;}
+  .taco:hover{transform:translateY(-5px) rotate(-6deg) scale(1.12);}
+  .taco:active{transform:scale(.9);}
+  .tacojoke{max-width:560px;margin:1.1rem auto 0;min-height:1.6rem;color:var(--lime);
+    font-style:italic;font-size:1.1rem;transition:opacity .2s;}
+
+  .closing{max-width:640px;margin:2.6rem auto 0;text-align:center;}
+  .closing h2{font-family:'Anton';text-transform:uppercase;color:var(--gold);font-size:1.7rem;letter-spacing:.04em;margin-bottom:.8rem;}
+  .closing p{font-size:1.12rem;line-height:1.85;color:#efe7d8;}
+  .closing p+p{margin-top:.9rem;}
+
+  .footer{max-width:640px;margin:2.8rem auto 1rem;text-align:center;padding-top:1.6rem;
+    border-top:1px solid rgba(255,255,255,.12);}
+  .footer .from{color:var(--muted);font-style:italic;font-size:1.05rem;}
+  .footer .who{font-family:'Anton';text-transform:uppercase;color:var(--cream);letter-spacing:.06em;
+    font-size:1.25rem;margin-top:.4rem;}
+  .footer .icons{font-size:1.6rem;margin-top:.6rem;letter-spacing:.4rem;}
+
+  .confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:90;pointer-events:none;border-radius:2px;}
+</style>
+</head>
+<body>
+<div id="spotlight"></div>
+
+<div id="curtain">
+  <p>OneTrust HR Records presents</p>
+  <h1>The Farewell Tour</h1>
+  <p>Starring Doug</p>
+  <button class="startbtn" id="startBtn">&#9654; Start the show</button>
+</div>
+
+<main class="stage" id="stage">
+  <span class="beam l"></span>
+  <span class="beam r"></span>
+  <div class="wrap">
+
+    <div class="marquee" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <div class="poster">
+      <span class="stamp">Sold Out &middot; 12+ yrs</span>
+      <div class="kicker">Greatest Hits &middot; Final Encore</div>
+      <div class="headliner">The Farewell Tour</div>
+      <div class="name">Starring Doug</div>
+      <div class="subline">Twelve-plus years at OneTrust. Doug, this one's for you.</div>
+      <div class="onenight">Backstage pass included</div>
+    </div>
+
+    <div class="eq" aria-hidden="true">
+      <i style="animation-delay:0s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.45s"></i>
+      <i style="animation-delay:.1s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.3s"></i>
+      <i style="animation-delay:.15s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.25s"></i>
+      <i style="animation-delay:.55s"></i><i style="animation-delay:.05s"></i><i style="animation-delay:.4s"></i>
+      <i style="animation-delay:.35s"></i><i style="animation-delay:.65s"></i><i style="animation-delay:.12s"></i>
+    </div>
+
+    <div class="ticket">
+      <h2>&#127908; The Opening Act</h2>
+      <p>Doug, for more than twelve years you've been part of OneTrust, and these days the headliner of our HR crew, and after a long run of sold-out shows, you're finally taking the tour off the road. No more onboarding sets. No more compliance encores. No more logging on at 4&nbsp;a.m. while the rest of us are still asleep. So this one's for you: grab a taco, take the best seat in the house, and let us give you the standing ovation you've earned.</p>
+      <div class="stub">Admit one &middot; Row AAA &middot; Best seat in the house</div>
+    </div>
+
+    <div class="acoustic">
+      <div class="tag">&#127928; The acoustic set</div>
+      <h2>Doug, here's why we'll miss you</h2>
+      <p>Here's the thing about you: every morning, the second we logged on, there it was, your "good morning." Such a small thing that somehow became one of the best parts of the day, and we are going to miss it more than you know.</p>
+      <p>You made HR <em>human</em>. You were the name in our Teams chat we were genuinely glad to see, because every conversation ended with us laughing, reassured, and having a better day than we started with. The culture we are so proud of on this HR team? You helped build it, one "good morning," one terrible-but-perfect dad joke, and one three-hour "meeting" at a time.</p>
+      <p>We can't replace you, Doug. We're just grateful for everything you taught us, and hoping a little of it stuck.</p>
+    </div>
+
+    <div class="section-title">&#127926; Your Setlist</div>
+    <div class="section-sub">Tap a track to hear the punchline</div>
+    <div class="setlist" id="setlist">
+      <div class="cats">
+        <span class="cat hr">The Doug classics</span>
+        <span class="cat ret">Retirement</span>
+        <span class="cat taco">Taco Tuesday</span>
+        <span class="cat music">Live music</span>
+      </div>
+    </div>
+
+    <div class="bonus">
+      <b>Encore (a little mortgage nod):</b> After twelve-plus years here, you've finally locked in the best rate of all: zero hours, zero stress, fully paid off.
+    </div>
+
+    <div class="truck">
+      <div class="section-title" style="margin-bottom:.2rem;">&#127790; The Taco Truck</div>
+      <div class="hint">Poke a taco for a dad joke (you'd want us to)</div>
+      <div class="tacos" id="tacos">
+        <span class="taco">&#127790;</span><span class="taco">&#127790;</span><span class="taco">&#127790;</span>
+        <span class="taco">&#127790;</span><span class="taco">&#127790;</span>
+      </div>
+      <div class="tacojoke" id="tacojoke">&nbsp;</div>
+    </div>
+
+    <div class="closing">
+      <h2>&#127775; The Encore</h2>
+      <p>Doug, thank you for twelve-plus years of showing us that work can be both serious <em>and</em> a little bit fun. You leave a quieter Teams channel, a fuller team, and a Taco Tuesday that will never quite be the same.</p>
+      <p>Go see the shows. Eat the tacos. Rewatch all the Seinfeld you want. Sleep past 4&nbsp;a.m. if you can (we both know you won't). You've earned every encore. We'll be out here cheering, and we already miss you.</p>
+    </div>
+
+    <div class="footer">
+      <div class="from">With gratitude, terrible jokes, hump-day reminders, and one final standing ovation,</div>
+      <div class="who">Monica, Steve, and your HR team at OneTrust</div>
+      <div class="icons" aria-hidden="true">&#127928; &#127790; &#127908;</div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  document.addEventListener('mousemove', function(e){
+    var s = document.getElementById('spotlight');
+    s.style.setProperty('--mx', e.clientX + 'px');
+    s.style.setProperty('--my', e.clientY + 'px');
+  });
+
+  var COLORS = ['#ffc24b','#ef4a4a','#bce14a','#3fd0c9','#ff9d2e','#c9b6ff','#fff0c9'];
+  function confetti(n){
+    for(var i=0;i<n;i++){
+      (function(){
+        var c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random()*100 + 'vw';
+        c.style.background = COLORS[Math.floor(Math.random()*COLORS.length)];
+        c.style.transform = 'rotate(' + (Math.random()*360) + 'deg)';
+        document.body.appendChild(c);
+        var dur = 2200 + Math.random()*1800;
+        var drift = (Math.random()*160 - 80);
+        c.animate([
+          {transform:'translate(0,0) rotate(0deg)', opacity:1},
+          {transform:'translate('+drift+'px,'+(window.innerHeight+60)+'px) rotate('+(Math.random()*720)+'deg)', opacity:.9}
+        ], {duration:dur, easing:'cubic-bezier(.2,.6,.4,1)'});
+        setTimeout(function(){ c.remove(); }, dur);
+      })();
+    }
+  }
+  document.getElementById('startBtn').addEventListener('click', function(){
+    document.getElementById('curtain').classList.add('open');
+    confetti(120);
+    setTimeout(function(){ confetti(60); }, 700);
+  });
+
+  var TRACKS = [
+    {c:'hr', setup:'Every Wednesday, without fail, you reminded us\u2026', punch:'It\u2019s hump day. Same joke every single week, and we laughed every single time.'},
+    {c:'hr', setup:'Our HR meetings were booked for one hour\u2026', punch:'They always ran three, and somehow those were the best three hours on the calendar.'},
+    {c:'hr', setup:'On every Teams call, like clockwork, you\u2019d start presenting and ask\u2026', punch:'"Can everyone see my screen?" No, Doug. You forgot to hit share. Again.'},
+    {c:'ret', setup:'You\u2019ve logged on at 4 a.m. for twelve straight years\u2026', punch:'Retirement means that alarm is finally optional. We give it a week before you\u2019re up at 4 anyway.'},
+    {c:'ret', setup:'You\u2019re not retiring, exactly\u2026', punch:'You\u2019ve been promoted to Senior VP of Doing Absolutely Nothing on Tuesdays.'},
+    {c:'ret', setup:'Retirement, for you, is a first\u2026', punch:'It\u2019s the only termination you ever celebrated with cake.'},
+    {c:'hr', setup:'Every summer, while the rest of us were still at the pool\u2026', punch:'You\u2019d already kicked off the Christmas countdown. In July\u2026'},
+    {c:'taco', setup:'You treated exactly one thing on the calendar as sacred\u2026', punch:'Taco Tuesday. Meetings could move. Tacos could not.'},
+    {c:'taco', setup:'Lettuce be honest about Taco Tuesday\u2026', punch:'It\u2019s going to need a whole new spokesperson now that you\u2019re gone. \uD83C\uDF2E'},
+    {c:'music', setup:'You never met a live show you could say no to\u2026', punch:'Now the only schedule you keep is the tour schedule. We expect setlist updates.'}
+  ];
+  var sl = document.getElementById('setlist');
+  TRACKS.forEach(function(t, i){
+    var row = document.createElement('div');
+    row.className = 'track';
+    row.innerHTML =
+      '<span class="no">'+(i+1)+'</span>'+
+      '<span class="play">\u25B6</span>'+
+      '<span class="txt"><span class="setup">'+t.setup+'</span>'+
+      '<span class="punch">'+t.punch+'</span></span>';
+    row.addEventListener('click', function(){
+      var wasOpen = row.classList.contains('open');
+      row.classList.toggle('open');
+      row.querySelector('.play').textContent = row.classList.contains('open') ? '\u275A\u275A' : '\u25B6';
+      if(!wasOpen) confetti(8);
+    });
+    sl.appendChild(row);
+  });
+
+  var TACO_JOKES = [
+    'What did the taco say to you on your last day? "We\u2019re both fully loaded and finally off the clock."',
+    'Why don\u2019t tacos ever get fired? They always bring something to the table.',
+    'We told you a joke about a tortilla once. You said it was a little corny, then laughed for ten minutes.',
+    'What\u2019s your retirement really about? Like your favorite show: nothing, and it\u2019s glorious.',
+    'How do you like your retirement, Doug? Extra guac, no meetings, no 4 a.m. alarm.',
+    'What\u2019s a taco\u2019s favorite music? Anything with a good salsa.',
+    'Why did the taco go to the concert? It heard the band really brought the heat.'
+  ];
+  var tj = document.getElementById('tacojoke');
+  document.getElementById('tacos').addEventListener('click', function(e){
+    if(!e.target.classList.contains('taco')) return;
+    var j = TACO_JOKES[Math.floor(Math.random()*TACO_JOKES.length)];
+    tj.style.opacity = 0;
+    setTimeout(function(){ tj.textContent = j; tj.style.opacity = 1; }, 180);
+    confetti(6);
+  });
+</script>
+</body>
+</html>
